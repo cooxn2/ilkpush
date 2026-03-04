@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Öğrenci Ekosistemi - Türkiye'nin En Büyüğü</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030303;
+            color: white;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Izgara (grid) arka plan efekti */
+        .grid-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            mask-image: radial-gradient(ellipse at center, black, transparent 80%);
+        }
+
+        /* Parlama efekti */
+        .glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .btn-blue {
+            background-color: #2563eb;
+            transition: all 0.3s ease;
+        }
+
+        .btn-blue:hover {
+            background-color: #1d4ed8;
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .nav-link {
+            color: #9ca3af;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: white;
+        }
+
+        /* Logo Stilleri */
+        .logo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Mobil */
+            gap: 2rem;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .logo-grid {
+                grid-template-columns: repeat(5, 1fr); /* Masaüstü: 5 sütun */
+            }
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 80px;
+            padding: 1.25rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .logo-wrapper:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(37, 99, 235, 0.3);
+            transform: scale(1.05);
+        }
+
+        .logo-img {
+            max-width: 90%;
+            max-height: 45px;
+            object-fit: contain;
+            /* Logoları beyaz yapmak için filtre (opsiyonel, klasördeki logolar renkliyse aktif kalabilir) */
+            filter: brightness(0) invert(1);
+            opacity: 0.6;
+            transition: opacity 0.3s ease;
+        }
+
+        .logo-wrapper:hover .logo-img {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-background"></div>
+    <div class="glow"></div>
+
+    <!-- Navigasyon Çubuğu -->
+    <nav class="flex items-center justify-between px-6 py-5 max-w-7xl mx-auto relative z-10">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-gradient-to-tr from-blue-600 to-yellow-400 rounded-lg flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5 text-black">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" />
+                </svg>
+            </div>
+            <span class="text-xl font-bold tracking-tight text-white">ÖğrenciAğı</span>
+        </div>
+
+        <div class="hidden md:flex items-center gap-8">
+            <a href="#" class="nav-link text-sm font-medium">Topluluk</a>
+            <a href="#" class="nav-link text-sm font-medium">Öğrenci Ara</a>
+            <a href="#" class="nav-link text-sm font-medium">Kurumsal Ara</a>
+            <a href="#" class="nav-link text-sm font-medium">Fiyatlandırma</a>
+        </div>
+
+        <div class="flex items-center gap-6">
+            <a href="kullanicigirisi.html" class="text-sm font-medium hover:text-blue-400 transition-colors">Giriş</a>
+            <a href="kullanicigirisi.html" class="btn-blue px-5 py-2 rounded-lg text-sm font-semibold text-white">Kayıt</a>
+        </div>
+    </nav>
+
+    <!-- Hero Bölümü -->
+    <main class="flex flex-col items-center justify-center text-center px-4 pt-32 pb-20 relative z-10">
+        
+        <h1 class="text-5xl md:text-8xl font-extrabold tracking-tighter leading-none max-w-5xl">
+            kocumbenim.net Türkiyenin En Büyük <br>
+            <span class="text-blue-500">Öğrenci Ekosistemi</span>
+        </h1>
+
+        <p class="mt-10 text-gray-400 text-lg md:text-xl max-w-2xl leading-relaxed">
+            <span class="text-white font-semibold">1.9 Milyon Öğrenci, 5400 Kurum</span> aktif olarak etkileşim halinde. Geleceğin profesyonelleri ve lider kurumları burada buluşuyor.
+        </p>
+
+        <div class="mt-12">
+            <a href="kullanicigirisi.html">
+            <button class="btn-blue px-10 py-4 rounded-xl text-lg font-bold shadow-lg flex items-center gap-2 text-white">
+                Başlayalım
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                </svg>
+            </button></a>
+        </div>
+
+        <!-- Statik Firma Logoları (5'erli Satır) -->
+        <div class="mt-24 w-full px-4">
+            <p class="text-xs font-bold tracking-[0.3em] uppercase text-gray-500 mb-12">Geleceğe Değer Katan Paydaşlarımız</p>
+            
+            <div class="logo-grid">
+                <!-- Satır 1 -->
+                <div class="logo-wrapper"><img src="./Logo/koc.png" alt="Koç Holding" class="logo-img"></div>
+                <div class="logo-wrapper"><img src="./Logo/thy.png" alt="THY" class="logo-img"></div>
+                <div class="logo-wrapper"><img src="./Logo/sabanci.png" alt="Sabancı Holding" class="logo-img"></div>
+                <div class="logo-wrapper"><img src="./Logo/turkcell.png" alt="Turkcell" class="logo-img"></div>
+                <div class="logo-wrapper"><img src="./Logo/trendyol.png" alt="Trendyol" class="logo-img"></div>
+                
+                <!-- Satır 2 -->
+                <div class="logo-wrapper"><img src="./Logo/arcelik.png" alt="Arçelik" class="logo-img"></div>
+                <div class="logo-wrapper"><img src="./Logo/aselsan.png" alt="Aselsan" class="logo-img"></div>
+                <div class="logo-wrapper"><img src="./Logo/tupras.png" alt="Tüpraş" class="logo-img"></div>
+                <div class="logo-wrapper"><img src="./Logo/garanti.png" alt="Garanti BBVA" class="logo-img"></div>
+                <div class="logo-wrapper"><img src="./Logo/getir.png" alt="Getir" class="logo-img"></div>
+                
+                <!-- Satır 3 -->
+                <div class="logo-wrapper"><img src="./Logo/akbank.png" alt="Akbank" class="logo-img"></div>
+                <div class="logo-wrapper"><img src="./Logo/isbankasi.png" alt="İş Bankası" class="logo-img"></div>
+                <div class="logo-wrapper"><img src="./Logo/fordotosan.png" alt="Ford Otosan" class="logo-img"></div>
+                <div class="logo-wrapper"><img src="./Logo/eczacibasi.png" alt="Eczacıbaşı" class="logo-img"></div>
+                <div class="logo-wrapper"><img src="./Logo/yapikredi.png" alt="Yapı Kredi" class="logo-img"></div>
+
+                <!-- Satır 4 -->
+                <div class="logo-wrapper"><img src="./Logo/anadolu.png" alt="Anadolu Grubu" class="logo-img"></div>
+                <div class="logo-wrapper"><img src="./Logo/pegasus.png" alt="Pegasus" class="logo-img"></div>
+                <div class="logo-wrapper"><img src="./Logo/sisecam.png" alt="Şişecam" class="logo-img"></div>
+                <div class="logo-wrapper"><img src="./Logo/tofas.png" alt="Tofaş" class="logo-img"></div>
+                <div class="logo-wrapper"><img src="./Logo/erdemir.png" alt="Erdemir" class="logo-img"></div>
+            </div>
+        </div>
+
+        <div class="mt-32 w-full max-w-5xl px-4 opacity-10">
+            <div class="border border-white/10 rounded-2xl p-4 bg-white/5 backdrop-blur-sm">
+                <div class="h-64 md:h-96 w-full rounded-xl bg-gradient-to-b from-gray-800 to-transparent flex items-center justify-center border border-white/5">
+                    <span class="text-gray-600 font-mono text-sm">[Ekosistem Paneli Önizlemesi]</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

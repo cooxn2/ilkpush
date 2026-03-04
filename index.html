@@ -1,13 +1,294 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Eğitim Paneli - Profil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+        }
+        .sidebar {
+            background-color: #0f172a;
+        }
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+        }
+    </style>
 </head>
-<body>
-    naber122
-<href="https://www.google.com">google</href>
-<button onclick="window.location.href='https://www.google.com'">beni tıklla</button>
+<body class="flex flex-col md:flex-row min-h-screen">
+
+    <!-- Yan Menü (Sidebar) -->
+    <aside class="sidebar w-full md:w-64 text-white flex flex-col p-6 space-y-8">
+        <div class="flex items-center space-x-3 text-2xl font-bold mb-8">
+            <div class="bg-blue-500 p-2 rounded-lg">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <span>EğitimPaneli</span>
+        </div>
+
+        <nav class="flex-grow space-y-2">
+            <a href="#" class="flex items-center space-x-3 p-3 rounded-xl hover:bg-slate-800 transition text-gray-400">
+                <i class="fas fa-home w-6"></i>
+                <span>Anasayfa</span>
+            </a>
+            <a href="#" class="flex items-center space-x-3 p-3 rounded-xl bg-blue-600 text-white transition">
+                <i class="fas fa-user w-6"></i>
+                <span>Profil</span>
+            </a>
+            <a href="#" class="flex items-center space-x-3 p-3 rounded-xl hover:bg-slate-800 transition text-gray-400">
+                <i class="fas fa-comments w-6"></i>
+                <span>Görüşmeler</span>
+            </a>
+            <a href="#" class="flex items-center space-x-3 p-3 rounded-xl hover:bg-slate-800 transition text-gray-400">
+                <i class="fas fa-bullseye w-6"></i>
+                <span>Hedeflerim</span>
+            </a>
+            <a href="#" class="flex items-center space-x-3 p-3 rounded-xl hover:bg-slate-800 transition text-gray-400">
+                <i class="fas fa-rss w-6"></i>
+                <span>Blog</span>
+            </a>
+        </nav>
+
+        <div class="pt-6 border-t border-slate-700">
+            <a href="#" class="flex items-center space-x-3 p-3 rounded-xl hover:bg-red-900/20 text-gray-400 hover:text-red-400 transition">
+                <i class="fas fa-sign-out-alt w-6"></i>
+                <span ><a href="kullanicigirisi.jsx" >Çıkış    Yap</a></span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Ana İçerik Alanı -->
+    <main class="flex-1 p-4 md:p-8 overflow-y-auto">
+        
+        <!-- Üst Banner ve Profil Bilgisi -->
+        <div class="relative mb-24">
+            <div class="h-48 w-full bg-gradient-to-r from-blue-600 to-indigo-700 rounded-3xl"></div>
+            <div class="absolute -bottom-16 left-8 flex flex-col md:flex-row items-end md:items-center space-y-4 md:space-y-0 md:space-x-6 w-[calc(100%-4rem)]">
+                <div class="w-32 h-32 bg-blue-500 rounded-2xl border-4 border-white shadow-xl flex items-center justify-center text-white text-4xl font-bold">
+                    AM
+                </div>
+                <div class="flex-grow pb-2">
+                    <h1 class="text-3xl font-bold text-gray-800">Ahmet Mehmet</h1>
+                    <p class="text-gray-500 italic">Makine Mühendisliği Öğrencisi</p>
+                </div>
+                <button class="bg-blue-600 text-white px-6 py-2 rounded-xl font-semibold hover:bg-blue-700 transition shadow-lg">
+                    Profili Düzenle
+                </button>
+            </div>
+        </div>
+
+        <!-- Kartlar Grid Yapısı -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Kişisel Bilgiler -->
+            <div class="card p-6 flex flex-col space-y-6">
+                <div class="flex items-center space-x-2 text-blue-600 font-bold border-b pb-3">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Kişisel Bilgiler</span>
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-gray-400 uppercase tracking-wider">Üniversite & Bölüm</label>
+                    <p class="text-gray-700 font-medium">Boğaziçi Üniversitesi</p>
+                    <p class="text-sm text-gray-500">Makine Mühendisliği (2020 Girişli)</p>
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-gray-400 uppercase tracking-wider">İkamet Adresi</label>
+                    <p class="text-gray-700 font-medium">Bebek Mah. Beşiktaş, İstanbul</p>
+                    <p class="text-sm text-gray-500">Türkiye</p>
+                </div>
+            </div>
+
+            <!-- Edinilen Yetenekler -->
+            <div class="card p-6 flex flex-col space-y-6">
+                <div class="flex items-center space-x-2 text-emerald-600 font-bold border-b pb-3">
+                    <i class="fas fa-tools"></i>
+                    <span>Edinilen Yetenekler</span>
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="text-sm font-semibold text-gray-700">Solidworks</span>
+                            <span class="text-xs font-bold text-emerald-600">Orta Seviye</span>
+                        </div>
+                        <div class="w-full bg-gray-200 progress-bar">
+                            <div class="bg-emerald-500 h-2 rounded-full" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="text-sm font-semibold text-gray-700">Autocad</span>
+                            <span class="text-xs font-bold text-emerald-600">İleri Seviye</span>
+                        </div>
+                        <div class="w-full bg-gray-200 progress-bar">
+                            <div class="bg-emerald-500 h-2 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="text-sm font-semibold text-gray-700">Catia CAE</span>
+                            <span class="text-xs font-bold text-emerald-600">Giriş Seviyesi</span>
+                        </div>
+                        <div class="w-full bg-gray-200 progress-bar">
+                            <div class="bg-emerald-500 h-2 rounded-full" style="width: 30%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edinilecekler -->
+            <div class="card p-6 flex flex-col space-y-6">
+                <div class="flex items-center space-x-2 text-orange-500 font-bold border-b pb-3">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Edinilecekler</span>
+                </div>
+                <div class="bg-orange-50 border border-orange-100 p-4 rounded-2xl flex items-center space-x-4">
+                    <div class="bg-white p-3 rounded-xl text-orange-500 shadow-sm">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold text-orange-400 uppercase">Gelecek Konu</p>
+                        <h4 class="font-bold text-gray-800">Solidcam</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Yabancı Diller -->
+            <div class="card p-6 flex flex-col space-y-6">
+                <div class="flex items-center space-x-2 text-indigo-600 font-bold border-b pb-3">
+                    <i class="fas fa-language"></i>
+                    <span>Yabancı Diller</span>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between p-3 bg-indigo-50 rounded-xl">
+                        <div>
+                            <p class="font-bold text-gray-800">İngilizce</p>
+                            <p class="text-xs text-gray-500">C1 - İleri Seviye</p>
+                        </div>
+                        <span class="bg-emerald-100 text-emerald-700 text-[10px] px-2 py-1 rounded font-bold uppercase">Sertifika Var</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                        <div>
+                            <p class="font-bold text-gray-800">Almanca</p>
+                            <p class="text-xs text-gray-500">A2 - Başlangıç</p>
+                        </div>
+                        <span class="bg-gray-200 text-gray-500 text-[10px] px-2 py-1 rounded font-bold uppercase">Yok</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edinilen Kurslar & Sertifikalar -->
+            <div class="card p-6 lg:col-span-2 flex flex-col space-y-4">
+                <div class="flex items-center space-x-2 text-blue-600 font-bold border-b pb-3">
+                    <i class="fas fa-certificate"></i>
+                    <span>Edinilen Kurslar & Sertifikalar</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="text-gray-400 text-left border-b">
+                                <th class="pb-3 font-medium uppercase text-[10px]">Tanım</th>
+                                <th class="pb-3 font-medium uppercase text-[10px]">Tarih</th>
+                                <th class="pb-3 font-medium uppercase text-[10px]">Süre</th>
+                                <th class="pb-3 font-medium uppercase text-[10px]">Kurum</th>
+                                <th class="pb-3 font-medium uppercase text-[10px] text-right">Belge</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr>
+                                <td class="py-4 font-bold text-gray-700">Makine Tasarım Zirvesi</td>
+                                <td class="py-4 text-gray-500">Mart 2023</td>
+                                <td class="py-4 text-gray-500">2 Gün</td>
+                                <td class="py-4 text-gray-500">İTÜ</td>
+                                <td class="py-4 text-right"><i class="fas fa-check-circle text-emerald-500"></i></td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 font-bold text-gray-700">Python for Engineers</td>
+                                <td class="py-4 text-gray-500">Ocak 2024</td>
+                                <td class="py-4 text-gray-500">40 Saat</td>
+                                <td class="py-4 text-gray-500">Coursera</td>
+                                <td class="py-4 text-right"><i class="fas fa-check-circle text-emerald-500"></i></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Yurtdışı Planı -->
+            <div class="card p-6 flex flex-col space-y-6">
+                <div class="flex items-center space-x-2 text-blue-500 font-bold border-b pb-3">
+                    <i class="fas fa-plane-departure"></i>
+                    <span>Yurtdışı Planı</span>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex justify-between">
+                        <span class="text-gray-500 text-sm">Hedef Ülke:</span>
+                        <span class="font-bold text-gray-800">Almanya</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500 text-sm">Neden:</span>
+                        <span class="font-bold text-gray-800 text-right">Eğitim (Yüksek Lisans)</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500 text-sm">Vize Tipi:</span>
+                        <span class="font-bold text-gray-800">D Tipi (Öğrenci)</span>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-100 p-4 rounded-xl flex items-start space-x-3">
+                        <i class="fas fa-clock text-amber-500 mt-1"></i>
+                        <div>
+                            <p class="text-[10px] font-bold text-amber-600 uppercase">Durum</p>
+                            <p class="text-xs text-amber-800 leading-tight">Vize henüz alınmadı (Başvuru aşamasında)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Planlanan Eğitimler -->
+            <div class="card p-6 lg:col-span-2 flex flex-col space-y-4 border-2 border-dashed border-gray-200 shadow-none">
+                <div class="flex items-center space-x-2 text-purple-600 font-bold border-b pb-3">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Planlanan (Edinilecek) Eğitimler</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="text-gray-400 text-left">
+                                <th class="pb-3 font-medium uppercase text-[10px]">Tanım</th>
+                                <th class="pb-3 font-medium uppercase text-[10px]">Planlanan Tarih</th>
+                                <th class="pb-3 font-medium uppercase text-[10px]">Tahmini Süre</th>
+                                <th class="pb-3 font-medium uppercase text-[10px] text-right">Sertifika</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="italic text-gray-400">
+                                <td class="py-4">İleri Seviye Termodinamik</td>
+                                <td class="py-4">Eylül 2024</td>
+                                <td class="py-4">3 Hafta</td>
+                                <td class="py-4 text-right">
+                                    <span class="bg-blue-50 text-blue-500 text-[8px] px-2 py-0.5 rounded font-bold uppercase">Evet</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-gray-400 text-xs">
+            © 2024 Ahmet Mehmet Öğrenci Portalı. Tüm hakları saklıdır.
+        </footer>
+    </main>
+
 </body>
-</html>  
+</html>
